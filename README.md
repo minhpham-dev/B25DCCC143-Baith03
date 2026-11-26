@@ -7,6 +7,8 @@
 - **React Router** — các trang `/`, `/products/:id`, `/cart`, `/login`, `/checkout` (protected), trang 404.
 - Dữ liệu sản phẩm lấy từ [Fake Store API](https://fakestoreapi.com/products).
 
+**Đăng nhập:** username bất kỳ (không rỗng), mật khẩu `123456`.
+
 ## Chạy dự án
 
 ```bash
@@ -16,8 +18,6 @@ npm run dev      # http://localhost:5173
 npm run build    # kiểm tra TypeScript + build production
 npm run lint
 ```
-
-**Đăng nhập:** username bất kỳ (không rỗng), mật khẩu `123456`.
 
 ## Cấu trúc thư mục
 
@@ -37,9 +37,7 @@ src/
 └── index.css            # CSS toàn cục + biến theme sáng/tối
 ```
 
----
-
-## Phân loại state: useState, Context hay Redux?
+## Phân loại state
 
 ### 1. `useState` — state cục bộ, chỉ một component (hoặc một cụm component) dùng
 
@@ -72,14 +70,6 @@ src/
 | `items` (giỏ hàng: `CartItem[]`) | `cartSlice` | Đây là state "xương sống" của app: Header (badge số lượng), Trang chủ/Chi tiết (nút thêm vào giỏ), Giỏ hàng (sửa số lượng), Thanh toán (tổng tiền + xoá giỏ) đều đọc/ghi. Nhiều hành động khác nhau (`addToCart`, `removeFromCart`, `updateQuantity`, `clearCart`) và logic cập nhật (cộng dồn quantity, chặn số lượng < 1) được đặt trong reducer để tập trung một chỗ, dễ test và dễ debug. |
 
 **Selector (dữ liệu phái sinh, không lưu riêng):** tổng số lượng và tổng tiền **không** được lưu trong state mà tính bằng `createSelector` trong `cartSelectors.ts` (`selectCartCount`, `selectCartTotal`). Tính từ state gốc đảm bảo luôn khớp, tránh đồng bộ tay nhiều nguồn sự thật, và `createSelector` memoize kết quả để không tính lại khi `items` không đổi.
-
-### Bảng tóm tắt
-
-| Câu hỏi | Trả lời | Công cụ |
-| --- | --- | --- |
-| Chỉ 1 component dùng, mất khi unmount? | Có | `useState` |
-| Toàn app dùng, đơn giản, ít đổi, chủ yếu là đọc? | Có | Context API |
-| Nhiều nơi cùng đọc/ghi, có logic cập nhật, có async/API? | Có | Redux Toolkit |
 
 ### Vì sao kết hợp cả hai thay vì chọn một?
 
